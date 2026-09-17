@@ -167,6 +167,16 @@ header { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(2
     object-fit: contain;
 }
 
+.footer-erp-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.35);
+}
+.footer-erp-link:hover {
+    color: rgba(255,255,255,0.6);
+}
+
 /* HORARIO EN FOOTER */
 .footer-hours {
     margin-top: 10px;
