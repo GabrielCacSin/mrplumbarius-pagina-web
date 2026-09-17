@@ -5,6 +5,7 @@ services:
       - "8080:80"
     volumes:
       - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./politica-privacidad.html:/usr/share/nginx/html/politica-privacidad.html:ro
       - ./css:/usr/share/nginx/html/css:ro
       - ./js:/usr/share/nginx/html/js:ro
       - ./images:/usr/share/nginx/html/images:ro

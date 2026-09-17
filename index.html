@@ -15,223 +15,239 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" href="images/logo-mr.png" type="image/png">
+    <link rel="icon" href="images/logoWeb2.png" type="image/png">
 </head>
 
 <body>
+    <a href="#inicio" class="skip-link">Saltar al contenido principal</a>
 
-    <header id="navbar">
+    <header id="navbar" role="banner">
         <div class="container nav-wrapper">
             <div class="brand">
-                <a href="#inicio" class="brand-logo">
-                    <!-- Cuando tengas logo, descomenta la imagen de abajo -->
-                    <img src="images/logo.negro.png" alt="MR Plumbarius Instalaciones S.L." class="logo-img">
+                <a href="#inicio" class="brand-logo" aria-label="MR Plumbarius Instalaciones S.L. - Ir al inicio">
+                    <img src="images/logo-blanco.png" alt="Logotipo de MR Plumbarius Instalaciones S.L." class="logo-img">
                     <span class="logo-text">
                         MR Plumbarius <small>S.L.</small>
                     </span>
                 </a>
             </div>
-            <nav class="nav-links">
-                <a href="#inicio" class="active">Inicio</a>
-                <a href="#servicios">Servicios</a>
-                <a href="#empresa">Empresa</a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="#inicio" class="mobile-tono">Inicio</a>
+                <a href="#servicios" class="mobile-tono">Servicios</a>
+                <a href="#empresa" class="mobile-tono">Empresa</a>
                 <a href="#contacto" class="btn-cta">Contacto</a>
             </nav>
-            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            <button class="mobile-menu-btn" aria-label="Abrir menú de navegación" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
         </div>
     </header>
 
-    <section id="inicio" class="hero">
-        <div class="hero-bg-overlay"></div>
-        <img src="images/fondo1.jpg" alt="Instalaciones Profesionales" class="hero-img">
+    <main>
 
-        <div class="container hero-content">
-            <span class="badge-pill">MR Plumbarius Instalaciones S.L.</span>
-            <h1 class="animate-up">Expertos en Aerotermia,<br>Climatización y Reformas</h1>
-            <p class="animate-up delay-1">Soluciones técnicas avanzadas para obra nueva y rehabilitación en Segovia. Eficiencia energética y fontanería de alta calidad.</p>
-            <div class="hero-actions animate-up delay-2">
-                <a href="#contacto" class="btn btn-primary">Pedir Presupuesto</a>
-            </div>
-        </div>
-    </section>
+        <section id="inicio" class="hero" aria-label="Sección principal">
+            <div class="hero-bg-overlay" aria-hidden="true"></div>
+            <img src="images/fondo1.jpg" alt="Instalación profesional de fontanería en Segovia" class="hero-img">
 
-    <div class="trust-bar">
-        <div class="container trust-grid">
-            <div class="trust-item">
-                <i class="fas fa-map-marker-alt"></i>
-                <div><strong>Segovia y Provincia</strong><span>Servicio integral local</span></div>
+            <div class="container hero-content">
+                <span class="badge-pill pseudo">MR Plumbarius Instalaciones S.L.</span>
+                <h1 class="animate-up">Expertos en Aerotermia,<br>Climatización y Reformas</h1>
+                <p class="animate-up delay-1">Soluciones técnicas avanzadas para obra nueva y rehabilitación en Segovia. Eficiencia energética y fontanería de alta calidad.</p>
+                <div class="hero-actions animate-up delay-2">
+                    <a href="#contacto" class="btn btn-primary presu">Pedir Presupuesto</a>
+                </div>
             </div>
-            <div class="trust-item">
-                <i class="fas fa-shield-alt"></i>
-                <div><strong>Garantía S.L.</strong><span>Empresa certificada</span></div>
-            </div>
-            <div class="trust-item">
-                <i class="fas fa-bolt"></i>
-                <div><strong>Eficiencia Energética</strong><span>Ahorro garantizado</span></div>
-            </div>
-        </div>
-    </div>
+        </section>
 
-    <section id="servicios" class="section-padding">
-        <div class="container">
-            <div class="section-header text-center">
-                <h4 class="sub-title">Nuestras Especialidades</h4>
-                <h2>Servicios Técnicos Avanzados</h2>
-                <p>Abarcamos desde la gran obra hasta el mantenimiento preventivo.</p>
-            </div>
-
-            <div class="services-grid">
-                <div class="card reveal">
-                    <div class="card-icon blue-dark"><i class="fas fa-hard-hat"></i></div>
-                    <h3>Obra Nueva y Reformas</h3>
-                    <p>Gestión integral de instalaciones para construcción de viviendas y reformas completas de baños y cocinas.</p>
+        <div class="trust-bar" role="region" aria-label="Puntos clave del servicio">
+            <div class="container trust-grid">
+                <div class="trust-item">
+                    <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                    <div><strong>Segovia y Provincia</strong><span>Servicio integral local</span></div>
                 </div>
-                <div class="card reveal delay-1">
-                    <div class="card-icon blue-accent"><i class="fas fa-fan"></i></div>
-                    <h3>Aerotermia y Climatización</h3>
-                    <p>Instalación de sistemas de energía renovable (aerotermia) y aires acondicionados de máxima eficiencia.</p>
+                <div class="trust-item">
+                    <i class="fa-solid fa-award"></i>
+                    <div><strong>Garantía S.L.</strong><span>Empresa certificada</span></div>
                 </div>
-                <div class="card reveal delay-2">
-                    <div class="card-icon grey"><i class="fas fa-layer-group"></i></div>
-                    <h3>Suelo Radiante</h3>
-                    <p>Instalación, equilibrado y <strong>limpieza especializada</strong> de circuitos de suelo radiante para recuperar eficiencia.</p>
-                </div>
-                <div class="card reveal">
-                    <div class="card-icon blue-dark"><i class="fas fa-tools"></i></div>
-                    <h3>Fontanería y Radiadores</h3>
-                    <p>Reparaciones, instalaciones generales y <strong>limpieza de radiadores</strong> para mejorar el rendimiento térmico.</p>
-                </div>
-                <div class="card reveal delay-1">
-                    <div class="card-icon blue-accent"><i class="fas fa-fire"></i></div>
-                    <h3>Calderas de Condensación</h3>
-                    <p>Sustitución e instalación de calderas modernas de gas y gasoil. Servicio técnico profesional.</p>
-                </div>
-                <div class="card reveal delay-2">
-                    <div class="card-icon grey"><i class="fas fa-industry"></i></div>
-                    <h3>Instalaciones Industriales</h3>
-                    <p>Soldadura especializada (Inox, Inoxpress), redes de aire comprimido y grandes caudales para empresas.</p>
+                <div class="trust-item">
+                    <i class="fa-solid fa-leaf"></i>
+                    <div><strong>Eficiencia Energética</strong><span>Ahorro garantizado</span></div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <section id="empresa" class="section-padding bg-grey-dark text-light">
-        <div class="container split-layout">
-            <div class="text-block reveal">
-                <h4 class="accent-text">MR Plumbarius Instalaciones S.L.</h4>
-                <h2>Fontanería cercana y técnica al servicio de Segovia.</h2>
-
-                <p>
-                    Somos una empresa de <strong>fontanería en Segovia</strong> en pleno crecimiento.
-                    Atendemos tanto a <strong>particulares</strong> como a <strong>comunidades y empresas</strong>,
-                    combinando trato cercano con soluciones muy técnicas en <strong>obra nueva y reformas integrales</strong>.
-                </p>
-
-                <p>
-                    Nos hemos especializado en <strong>eficiencia energética</strong> (aerotermia, climatización y suelos radiantes)
-                    porque creemos que el futuro es el <strong>confort sostenible</strong>, pero sin perder
-                    esa confianza de “fontanero de toda la vida” al que puedes llamar cuando tienes una avería.
-                </p>
-
-                <ul class="check-list">
-                    <li><i class="fas fa-check-circle"></i> Atención rápida para averías en viviendas y comunidades</li>
-                    <li><i class="fas fa-check-circle"></i> Proyectos completos para obra nueva y reformas en Segovia</li>
-                    <li><i class="fas fa-check-circle"></i> Personal técnico cualificado propio y cumplimiento de normativa</li>
-                </ul>
-            </div>
-            <div class="image-block reveal delay-1">
-                <img src="images/obras_reformas.jpg" alt="Ingeniero en obra" class="rounded-img grayscale-img">
-            </div>
-        </div>
-    </section>
-
-    <section id="contacto" class="section-padding bg-light-grey">
-        <div class="container">
-            <div class="contact-container shadow-lg">
-
-                <div class="contact-info-box bg-blue-dark text-white">
-                    <h3>Contacto Profesional</h3>
-                    <p>La forma más rápida: llamada o WhatsApp directo.</p>
-
-                    <div class="info-row highlight">
-                        <div class="icon"><i class="fas fa-phone-alt"></i></div>
-                        <div class="data">
-                            <a href="tel:+34632849044"><strong>632 84 90 44</strong></a><br>
-                            <a href="tel:+34631045696">631 04 56 96</a>
-                        </div>
-                    </div>
-
-                    <div class="info-row highlight">
-                        <div class="icon"><i class="fab fa-whatsapp"></i></div>
-                        <div class="data">
-                            <a href="https://wa.me/34632849044" target="_blank"><strong>Escribir por WhatsApp</strong></a>
-                            <p class="info-note">Respuesta muy rápida para dudas y fotos de la instalación.</p>
-                        </div>
-                    </div>
-
-                    <div class="info-row">
-                        <div class="icon"><i class="fas fa-envelope"></i></div>
-                        <div class="data">
-                            <a href="mailto:info@mrplumbarius.es">info@mrplumbarius.es</a>
-                        </div>
-                    </div>
-
-                    <div class="info-row">
-                        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
-                        <div class="data">
-                            <span>C/ Blanca de Silos 1, Segovia</span>
-                        </div>
-                    </div>
+        <section id="servicios" class="section-padding" aria-labelledby="servicios-titulo">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h4 class="sub-title">Nuestras Especialidades</h4>
+                    <h2 id="servicios-titulo">Servicios Técnicos Avanzados</h2>
+                    <p>Abarcamos desde la gran obra hasta el mantenimiento preventivo.</p>
                 </div>
 
-                <div class="contact-form-box bg-white">
-                    <h3>Enviar Consulta</h3>
-                    <form id="contactForm" action="https://formspree.io/f/mankpkvl" method="POST">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Nombre</label>
-                                <input type="text" name="name" required class="modern-input">
-                            </div>
-                            <div class="form-group">
-                                <label>Teléfono (preferible para contactar)</label>
-                                <input type="tel" name="phone" required class="modern-input">
+                <div class="services-grid">
+                    <div class="card reveal">
+                        <div class="card-icon blue-dark" aria-hidden="true"><i class="fas fa-hard-hat"></i></div>
+                        <h3>Obra Nueva y Reformas</h3>
+                        <p>Gestión integral de instalaciones para construcción de viviendas y reformas completas de baños y cocinas.</p>
+                    </div>
+                    <div class="card reveal delay-1">
+                        <div class="card-icon blue-accent" aria-hidden="true"><i class="fa-solid fa-wind"></i></div>
+                        <h3>Aerotermia y Climatización</h3>
+                        <p>Instalación de sistemas de energía renovable (aerotermia) y aires acondicionados de máxima eficiencia.</p>
+                    </div>
+                    <div class="card reveal delay-2">
+                        <div class="card-icon grey" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+                        <h3>Suelo Radiante</h3>
+                        <p>Instalación, equilibrado y <strong>limpieza especializada</strong> de circuitos de suelo radiante para recuperar eficiencia.</p>
+                    </div>
+                    <div class="card reveal">
+                        <div class="card-icon blue-dark" aria-hidden="true"><i class="fas fa-tools"></i></div>
+                        <h3>Fontanería y Radiadores</h3>
+                        <p>Reparaciones, instalaciones generales y <strong>limpieza de radiadores</strong> para mejorar el rendimiento térmico.</p>
+                    </div>
+                    <div class="card reveal delay-1">
+                        <div class="card-icon blue-accent" aria-hidden="true"><i class="fas fa-fire"></i></div>
+                        <h3>Calderas de Condensación</h3>
+                        <p>Sustitución e instalación de calderas modernas de gas y gasoil. Servicio técnico profesional.</p>
+                    </div>
+                    <div class="card reveal delay-2">
+                        <div class="card-icon grey" aria-hidden="true"><i class="fas fa-industry"></i></div>
+                        <h3>Instalaciones Industriales</h3>
+                        <p>Soldadura especializada (Inox, Inoxpress), redes de aire comprimido y grandes caudales para empresas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="empresa" class="section-padding bg-grey-dark text-light" aria-labelledby="empresa-titulo">
+            <div class="container split-layout">
+                <div class="text-block reveal">
+                    <h4 class="accent-text">MR Plumbarius Instalaciones S.L.</h4>
+                    <h2 id="empresa-titulo">Fontanería cercana y técnica al servicio de Segovia.</h2>
+
+                    <p>
+                        Somos una empresa de <strong>fontanería en Segovia</strong> en pleno crecimiento.
+                        Atendemos tanto a <strong>particulares</strong> como a <strong>comunidades y empresas</strong>,
+                        combinando trato cercano con soluciones muy técnicas en <strong>obra nueva y reformas integrales</strong>.
+                    </p>
+
+                    <p>
+                        Nos hemos especializado en <strong>eficiencia energética</strong> (aerotermia, climatización y suelos radiantes)
+                        porque creemos que el futuro es el <strong>confort sostenible</strong>, pero sin perder
+                        esa confianza de "fontanero de toda la vida" al que puedes llamar cuando tienes una avería.
+                    </p>
+
+                    <ul class="check-list" aria-label="Ventajas del servicio">
+                        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Atención rápida para averías en viviendas y comunidades</li>
+                        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Proyectos completos para obra nueva y reformas en Segovia</li>
+                        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Personal técnico cualificado propio y cumplimiento de normativa</li>
+                    </ul>
+                </div>
+                <div class="image-block reveal delay-1">
+                    <div class="carousel" role="region" aria-label="Galería de trabajos realizados" aria-live="polite">
+                        <img src="images/obras_reformas.jpg" alt="Reforma de instalación de fontanería realizada por MR Plumbarius en Segovia" class="rounded-img carousel-img active">
+                        <img src="images/bañera.png" alt="Bañera instalada en reforma de baño completa en Segovia" class="rounded-img carousel-img">
+                        <img src="images/Inodoro.png" alt="Inodoro instalado con acabados de calidad en reforma de baño" class="rounded-img carousel-img">
+                        <img src="images/lavabo.png" alt="Lavabo instalado en reforma integral de baño en Segovia" class="rounded-img carousel-img">
+                        <img src="images/banio.png" alt="Lavabo flotante y ducha con alcachofa moderna" class="rounded-img carousel-img">
+                        <button class="carousel-btn prev" aria-label="Imagen anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                        <button class="carousel-btn next" aria-label="Imagen siguiente"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="section-padding bg-light-grey" aria-labelledby="contacto-titulo">
+            <div class="container">
+                <div class="contact-container shadow-lg">
+
+                    <div class="contact-info-box bg-blue-dark text-white">
+                        <h3 id="contacto-titulo">Contacto Profesional</h3>
+                        <p>La forma más rápida: llamada o WhatsApp directo.</p>
+
+                        <div class="info-row highlight">
+                            <div class="icon" aria-hidden="true"><i class="fas fa-phone-alt"></i></div>
+                            <div class="data">
+                                <a href="tel:+34632849044" aria-label="Llamar al 632 84 90 44"><strong>632 84 90 44</strong></a><br>
+                                <a href="tel:+34631045696" aria-label="Llamar al 631 04 56 96">631 04 56 96</a>
                             </div>
                         </div>
 
-                        <div class="form-group">
-                            <label>Correo electrónico (opcional)</label>
-                            <input type="email" name="email" class="modern-input">
+                        <div class="info-row highlight">
+                            <div class="icon" aria-hidden="true"><i class="fab fa-whatsapp"></i></div>
+                            <div class="data">
+                                <a href="https://wa.me/34632849044" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp con MR Plumbarius (se abre en nueva pestaña)"><strong>Escribir por WhatsApp</strong></a>
+                                <p class="info-note">Respuesta muy rápida para dudas y fotos de la instalación.</p>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label>Tipo de Servicio</label>
-                            <select name="subject" class="modern-input">
-                                <option value="Presupuesto Obra/Reforma">Presupuesto Obra/Reforma</option>
-                                <option value="Aerotermia/Climatizacion">Aerotermia / Aire Acondicionado</option>
-                                <option value="Limpieza Suelo/Radiadores">Limpieza Suelo Radiante/Radiadores</option>
-                                <option value="Averia Fontaneria">Avería / Otros</option>
-                            </select>
+                        <div class="info-row">
+                            <div class="icon" aria-hidden="true"><i class="fas fa-envelope"></i></div>
+                            <div class="data">
+                                <a href="mailto:info@mrplumbarius.es" aria-label="Enviar correo a info@mrplumbarius.es">info@mrplumbarius.es</a>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label>Mensaje</label>
-                            <textarea name="message" rows="3" required class="modern-input"></textarea>
+
+                        <div class="info-row">
+                            <div class="icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="data">
+                                <span>C/ Blanca de Silos 1, Segovia</span>
+                            </div>
                         </div>
-                        <div class="form-check">
-                            <input type="checkbox" id="legal" required>
-                            <label for="legal">Acepto la política de privacidad.</label>
-                        </div>
-                        <button type="submit" class="btn btn-block btn-primary">Enviar Solicitud</button>
-                    </form>
+                    </div>
+
+                    <div class="contact-form-box bg-white">
+                        <h3>Enviar Consulta</h3>
+                        <form id="contactForm" action="https://formspree.io/f/mankpkvl" method="POST" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nombre">Nombre <span aria-label="campo obligatorio" style="color:#0056b3;">*</span></label>
+                                    <input type="text" name="name" required class="modern-input" id="nombre" autocomplete="name" aria-required="true">
+                                </div>
+                                <div class="form-group">
+                                    <label for="telefono">Teléfono <span aria-label="campo obligatorio" style="color:#0056b3;">*</span></label>
+                                    <input type="tel" name="phone" required class="modern-input" id="telefono" autocomplete="tel" aria-required="true">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="correo">Correo electrónico <span style="font-weight:400; color:#64748b;">(opcional)</span></label>
+                                <input type="email" name="email" class="modern-input" id="correo" autocomplete="email">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="servicio">Tipo de Servicio</label>
+                                <select name="subject" class="modern-input" id="servicio">
+                                    <option value="Presupuesto Obra/Reforma">Presupuesto Obra/Reforma</option>
+                                    <option value="Aerotermia/Climatizacion">Aerotermia / Aire Acondicionado</option>
+                                    <option value="Limpieza Suelo/Radiadores">Limpieza Suelo Radiante/Radiadores</option>
+                                    <option value="Averia Fontaneria">Avería / Otros</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mensaje">Mensaje <span aria-label="campo obligatorio" style="color:#0056b3;">*</span></label>
+                                <textarea name="message" rows="3" required class="modern-input" id="mensaje" aria-required="true"></textarea>
+                            </div>
+
+                            <div class="form-check">
+                                <input type="checkbox" id="legal" required aria-required="true">
+                                <label for="legal">Acepto la <a href="politica-privacidad.html" style="color:#0056b3;">política de privacidad</a>.</label>
+                            </div>
+                            <button type="submit" class="btn btn-block btn-primary" id="envi">Enviar Solicitud</button>
+                        </form>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer class="main-footer bg-darker">
+    </main>
+
+    <footer class="main-footer bg-darker" role="contentinfo">
         <div class="container footer-grid">
             <div class="footer-col">
                 <h4 class="logo-placeholder-footer">
-                    <img src="images/logo-blanco.png" alt="MR Plumbarius Instalaciones S.L." class="logo-footer-img">
+                    <img src="images/logo-blanco.png" alt="Logotipo de MR Plumbarius Instalaciones S.L." class="logo-footer-img">
                     MR PLUMBARIUS S.L.
                 </h4>
             </div>
@@ -240,26 +256,28 @@
             </div>
             <div class="footer-hours">
                 <p><strong>Horario:</strong></p>
-                <p>Lunes a Viernes: 8:00 am - 7:00 pm</p>
-                <p>Sábados: 8:30 am - 1:00 pm</p>
-                <p>Domingos: Cerrado</p>
+                <p>Lunes a Viernes: <span class="resalto">8:00 am - 7:00 pm</span></p>
+                <p>Sábados: <span class="resalto">8:30 am - 1:00 pm</span></p>
+                <p>Domingos: <span class="resalto">Cerrado</span></p>
             </div>
             <div class="footer-col text-right">
-                <p>&copy; 2025 MR Plumbarius Instalaciones S.L.</p>
+                <p>&copy; 2026 MR Plumbarius Instalaciones S.L.</p>
+                <p><a href="politica-privacidad.html" style="color:#cccccc;text-decoration: underline;">política de privacidad</a></p>
                 <!-- En producción, cambiar por https://erp.mrplumbarius.es -->
                 <a href="http://localhost:3000" class="footer-erp-link">Acceso empleados</a>
             </div>
         </div>
     </footer>
 
-    <a href="https://wa.me/34632849044" class="whatsapp-btn" target="_blank">
-        <i class="fab fa-whatsapp"></i>
+    <a href="https://wa.me/34632849044" class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp con MR Plumbarius (se abre en nueva pestaña)">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
     </a>
 
-    <div id="cookie-banner" class="cookie-box">
-        <p>Utilizamos cookies esenciales para el funcionamiento. ¿Acepta?</p>
+    <div id="cookie-banner" class="cookie-box" role="dialog" aria-label="Aviso de privacidad" aria-live="polite">
+        <p>Esta web no usa cookies de seguimiento. El formulario de contacto trata tus datos conforme a nuestra
+        <a href="politica-privacidad.html" style="color:#7aaeff;">política de privacidad</a>.</p>
         <div class="cookie-actions">
-            <button id="accept-cookies" class="btn-small primary">Aceptar</button>
+            <button id="accept-cookies" class="btn-small primary">Entendido</button>
         </div>
     </div>
 
