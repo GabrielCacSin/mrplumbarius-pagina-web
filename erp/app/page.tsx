@@ -1,7 +1,5 @@
+import { redirect } from "next/navigation";
+
 export default function HomePage() {
-  return (
-    <main className="flex min-h-screen items-center justify-center">
-      <p className="text-lg font-medium">ERP MR Plumbarius — en construcción</p>
-    </main>
-  );
+  redirect("/dashboard");
 }
