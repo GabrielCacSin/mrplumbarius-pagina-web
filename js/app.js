@@ -44,4 +44,32 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+    const navbar = document.getElementById('navbar');
+    const onScroll = () => {
+        if (window.scrollY > 40) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    };
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    const imgs = document.querySelectorAll('.carousel-img');
+    let current = 0;
+
+    const showImg = (index) => {
+        imgs.forEach(img => img.classList.remove('active'));
+        imgs[index].classList.add('active');
+    };
+
+    document.querySelector('.carousel-btn.next')?.addEventListener('click', () => {
+        current = (current + 1) % imgs.length;
+        showImg(current);
+    });
+
+    document.querySelector('.carousel-btn.prev')?.addEventListener('click', () => {
+        current = (current - 1 + imgs.length) % imgs.length;
+        showImg(current);
+    });
 });

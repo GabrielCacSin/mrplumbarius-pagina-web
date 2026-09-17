@@ -1,0 +1,40 @@
+services:
+  landing:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./politica-privacidad.html:/usr/share/nginx/html/politica-privacidad.html:ro
+      - ./css:/usr/share/nginx/html/css:ro
+      - ./js:/usr/share/nginx/html/js:ro
+      - ./images:/usr/share/nginx/html/images:ro
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: erp
+      POSTGRES_PASSWORD: erp_dev_password
+      POSTGRES_DB: erp
+    ports:
+      - "5432:5432"
+    volumes:
+      - erp_pgdata:/var/lib/postgresql/data
+
+  erp:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- -H 0.0.0.0"
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./erp/.env
+    volumes:
+      - ./erp:/app
+      - erp_node_modules:/app/node_modules
+    depends_on:
+      - db
+
+volumes:
+  erp_pgdata:
+  erp_node_modules:
