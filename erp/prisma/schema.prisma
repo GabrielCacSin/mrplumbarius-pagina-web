@@ -12,14 +12,199 @@ enum Role {
 }
 
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
+  id           String        @id @default(cuid())
+  email        String        @unique
   passwordHash String
   role         Role
   nombre       String
-  activo       Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  activo       Boolean       @default(true)
+  presupuestos Presupuesto[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
 
   @@map("users")
+}
+
+enum TipoCliente {
+  PARTICULAR
+  EMPRESA
+  COMUNIDAD
+  ORGANISMO_PUBLICO
+}
+
+enum TipoObra {
+  FONTANERIA
+  CLIMATIZACION
+  AEROTERMIA
+  CALDERAS
+  SUELO_RADIANTE
+  SANEAMIENTO
+  VENTILACION
+  REFORMA_INTEGRAL
+  INDUSTRIAL
+  LEGALIZACION
+  OTRO
+}
+
+enum EstadoObra {
+  PRESUPUESTANDO
+  ACEPTADA
+  EN_CURSO
+  TERMINADA
+  CERRADA
+  CANCELADA
+}
+
+enum EstadoPresupuesto {
+  PENDIENTE_ENVIO
+  ENVIADO
+  ACEPTADO
+  RECHAZADO
+}
+
+enum TipoCaducidad {
+  CARNET_RITE
+  GASES_FLUORADOS
+  SEGURO_RC
+  SEGURO_VEHICULO
+  ITV_VEHICULO
+  PRESTAMO
+  POLIZA
+  OTRO
+}
+
+enum TipoInstalacion {
+  GAS
+  CALEFACCION
+  OTRA
+}
+
+enum EstadoExpediente {
+  ABIERTO
+  PRESENTADO
+  CERRADO
+}
+
+enum TipoDocumentoExpediente {
+  PLANTILLA_DATOS
+  DNI_TITULAR
+  AUTORIZACION
+  FOTO_CHAPA_CALDERA
+  PLANO
+  REFERENCIA_CATASTRAL
+  CONTACTO_TITULAR
+  JUSTIFICANTE_BANCARIO
+}
+
+model Cliente {
+  id        String      @id @default(cuid())
+  tipo      TipoCliente @default(PARTICULAR)
+  nombre    String
+  telefono  String?
+  email     String?
+  direccion String?
+  localidad String?
+  notas     String?     @db.Text
+  activo    Boolean     @default(true)
+  obras     Obra[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([nombre])
+  @@index([telefono])
+  @@index([email])
+  @@map("clientes")
+}
+
+model Obra {
+  id           String        @id @default(cuid())
+  clienteId    String
+  cliente      Cliente       @relation(fields: [clienteId], references: [id], onDelete: Restrict)
+  nombre       String
+  direccion    String?
+  localidad    String?
+  tipo         TipoObra      @default(OTRO)
+  estado       EstadoObra    @default(PRESUPUESTANDO)
+  fechaInicio  DateTime?     @db.Date
+  fechaFin     DateTime?     @db.Date
+  notas        String?       @db.Text
+  presupuestos Presupuesto[]
+  expedientes  Expediente[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([clienteId])
+  @@index([estado])
+  @@map("obras")
+}
+
+model Presupuesto {
+  id                String            @id @default(cuid())
+  obraId            String
+  obra              Obra              @relation(fields: [obraId], references: [id], onDelete: Restrict)
+  referencia        String?           @unique
+  fechaEmision      DateTime          @db.Date
+  validezDias       Int               @default(30)
+  validoHasta       DateTime          @db.Date
+  baseCentimos      Int
+  ivaPorcentaje     Int               @default(21)
+  justificanteIva10 Boolean           @default(false)
+  estado            EstadoPresupuesto @default(PENDIENTE_ENVIO)
+  fechaEnvio        DateTime?         @db.Date
+  fechaRespuesta    DateTime?         @db.Date
+  notas             String?           @db.Text
+  creadoPorId       String?
+  creadoPor         User?             @relation(fields: [creadoPorId], references: [id], onDelete: SetNull)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([obraId])
+  @@index([estado, fechaEnvio])
+  @@index([validoHasta])
+  @@map("presupuestos")
+}
+
+model Caducidad {
+  id               String        @id @default(cuid())
+  tipo             TipoCaducidad @default(OTRO)
+  titulo           String
+  responsable      String?
+  fechaVencimiento DateTime      @db.Date
+  avisoDias        Int           @default(30)
+  notas            String?       @db.Text
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([fechaVencimiento])
+  @@map("caducidades")
+}
+
+model Expediente {
+  id              String                @id @default(cuid())
+  obraId          String
+  obra            Obra                  @relation(fields: [obraId], references: [id], onDelete: Restrict)
+  tipoInstalacion TipoInstalacion       @default(GAS)
+  asociacion      String?
+  esCampana       Boolean               @default(false)
+  estado          EstadoExpediente      @default(ABIERTO)
+  notas           String?               @db.Text
+  documentos      ExpedienteDocumento[]
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+
+  @@index([obraId])
+  @@map("expedientes")
+}
+
+model ExpedienteDocumento {
+  id             String                  @id @default(cuid())
+  expedienteId   String
+  expediente     Expediente              @relation(fields: [expedienteId], references: [id], onDelete: Cascade)
+  tipo           TipoDocumentoExpediente
+  recibido       Boolean                 @default(false)
+  fechaRecepcion DateTime?               @db.Date
+  notas          String?
+
+  @@unique([expedienteId, tipo])
+  @@map("expediente_documentos")
 }
