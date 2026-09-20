@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { agruparCaducidades, clasificarCaducidad } from "./caducidad";
+import { agruparCaducidades, clasificarCaducidad, textoDias } from "./caducidad";
 
 const utc = (anio: number, mes1: number, dia: number) =>
   new Date(Date.UTC(anio, mes1 - 1, dia));
@@ -55,5 +55,17 @@ describe("agruparCaducidades", () => {
 
   it("devuelve grupos vacíos sin datos", () => {
     expect(agruparCaducidades([], hoy)).toEqual({ vencidas: [], proximas: [], futuras: [] });
+  });
+});
+
+describe("textoDias", () => {
+  it.each([
+    [-4, "Venció hace 4 días"],
+    [-1, "Venció ayer"],
+    [0, "Vence hoy"],
+    [1, "Vence mañana"],
+    [12, "Vence en 12 días"],
+  ])("describe %i días restantes como %s", (dias, esperado) => {
+    expect(textoDias(dias)).toBe(esperado);
   });
 });

@@ -28,7 +28,7 @@ export default async function EditarCaducidadPage(props: PageProps<"/dashboard/c
           notas: caducidad.notas ?? "",
         }}
       />
-      <form action={eliminarCaducidadAction.bind(null, id)} className="max-w-xl border-t border-slate-200 pt-4">
+      <form action={eliminarCaducidadAction.bind(null, id)} className="max-w-xl border-t border-slate-300 pt-4">
         <p className="mb-2 text-sm text-slate-600">Eliminar esta caducidad no se puede deshacer.</p>
         <button type="submit" className={BOTON_SECUNDARIO}>
           Eliminar caducidad

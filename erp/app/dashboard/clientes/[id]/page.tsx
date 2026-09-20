@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
-import { ETIQUETAS_ESTADO_OBRA, ETIQUETAS_TIPO_CLIENTE, ETIQUETAS_TIPO_OBRA } from "@/lib/etiquetas";
+import { ETIQUETAS_TIPO_CLIENTE, ETIQUETAS_TIPO_OBRA } from "@/lib/etiquetas";
 import { BOTON_PRIMARIO, BOTON_SECUNDARIO, TARJETA, TITULO } from "../../_components/estilos";
-import { Etiqueta } from "../../_components/etiqueta";
+import { Categoria, Estado } from "../../_components/etiqueta";
+import { EstadoObraEtiqueta } from "../../_components/estados";
 import { cambiarActivoClienteAction } from "../actions";
 
 export default async function ClienteFichaPage(props: PageProps<"/dashboard/clientes/[id]">) {
@@ -28,8 +29,8 @@ export default async function ClienteFichaPage(props: PageProps<"/dashboard/clie
         <div className="space-y-1">
           <h1 className={TITULO}>{cliente.nombre}</h1>
           <div className="flex gap-2">
-            <Etiqueta tono="azul">{ETIQUETAS_TIPO_CLIENTE[cliente.tipo]}</Etiqueta>
-            {!cliente.activo && <Etiqueta tono="ambar">Archivado</Etiqueta>}
+            <Categoria>{ETIQUETAS_TIPO_CLIENTE[cliente.tipo]}</Categoria>
+            {!cliente.activo && <Estado tono="gris">Archivado</Estado>}
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -47,31 +48,31 @@ export default async function ClienteFichaPage(props: PageProps<"/dashboard/clie
       <dl className={`${TARJETA} grid gap-3 sm:grid-cols-2`}>
         {datos.map(([etiqueta, valor]) => (
           <div key={etiqueta}>
-            <dt className="text-xs uppercase tracking-wide text-slate-500">{etiqueta}</dt>
-            <dd className="whitespace-pre-line text-sm text-slate-900">{valor || "—"}</dd>
+            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">{etiqueta}</dt>
+            <dd className="whitespace-pre-line text-base text-slate-900">{valor || "—"}</dd>
           </div>
         ))}
       </dl>
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-medium text-slate-900">Obras</h2>
+          <h2 className="text-xl font-semibold text-slate-900">Obras</h2>
           <Link href={`/dashboard/obras/nueva?clienteId=${cliente.id}`} className={BOTON_PRIMARIO}>
             Nueva obra
           </Link>
         </div>
         {cliente.obras.length === 0 ? (
-          <p className="text-sm text-slate-500">Este cliente todavía no tiene obras.</p>
+          <p className="text-base text-slate-700">Este cliente todavía no tiene obras.</p>
         ) : (
           <ul className="space-y-2">
             {cliente.obras.map((obra) => (
               <li key={obra.id} className={`${TARJETA} flex flex-wrap items-center justify-between gap-2`}>
-                <Link href={`/dashboard/obras/${obra.id}`} className="font-medium text-slate-900 hover:underline">
+                <Link href={`/dashboard/obras/${obra.id}`} className="text-lg font-semibold text-slate-900 hover:underline">
                   {obra.nombre}
                 </Link>
-                <div className="flex gap-2">
-                  <Etiqueta>{ETIQUETAS_TIPO_OBRA[obra.tipo]}</Etiqueta>
-                  <Etiqueta tono="azul">{ETIQUETAS_ESTADO_OBRA[obra.estado]}</Etiqueta>
+                <div className="flex flex-wrap items-center gap-2">
+                  <EstadoObraEtiqueta estado={obra.estado} />
+                  <Categoria>{ETIQUETAS_TIPO_OBRA[obra.tipo]}</Categoria>
                 </div>
               </li>
             ))}

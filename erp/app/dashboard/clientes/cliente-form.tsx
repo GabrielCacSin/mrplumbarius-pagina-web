@@ -28,7 +28,7 @@ export function ClienteForm({
 
   return (
     <form key={JSON.stringify(estado.valores ?? {})} action={formAction} className="max-w-xl space-y-4">
-      {estado.error && <p className="text-sm text-red-600">{estado.error}</p>}
+      {estado.error && <p className="text-sm font-medium text-red-700">{estado.error}</p>}
 
       <Campo etiqueta="Tipo de cliente" nombre="tipo" errores={estado.errores?.tipo}>
         <select id="tipo" name="tipo" defaultValue={valor("tipo") || "PARTICULAR"} className={INPUT}>

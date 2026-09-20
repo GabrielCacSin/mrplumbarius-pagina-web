@@ -6,15 +6,19 @@ import { progreso } from "@/lib/domain/expediente";
 import { formatearFecha, hoyMadrid } from "@/lib/domain/fechas";
 import { estadoVisible } from "@/lib/domain/presupuesto";
 import { ESTADOS_OBRA } from "@/lib/enums";
+import { ETIQUETAS_ESTADO_OBRA, ETIQUETAS_TIPO_INSTALACION, ETIQUETAS_TIPO_OBRA } from "@/lib/etiquetas";
+import { EstadoExpedienteEtiqueta, EstadoObraEtiqueta, EstadoPresupuestoEtiqueta } from "../../_components/estados";
+import { Categoria, Progreso } from "../../_components/etiqueta";
 import {
-  ETIQUETAS_ESTADO_EXPEDIENTE,
-  ETIQUETAS_ESTADO_OBRA,
-  ETIQUETAS_TIPO_INSTALACION,
-  ETIQUETAS_TIPO_OBRA,
-} from "@/lib/etiquetas";
-import { BOTON_PRIMARIO, BOTON_SECUNDARIO, TARJETA, TITULO } from "../../_components/estilos";
-import { Etiqueta } from "../../_components/etiqueta";
-import { EtiquetaEstadoPresupuesto } from "../../presupuestos/etiqueta-estado";
+  BOTON_PRIMARIO,
+  BOTON_SECUNDARIO,
+  INPUT,
+  SUBTITULO,
+  TARJETA,
+  TEXTO_SECUNDARIO,
+  TITULO,
+  TITULO_TARJETA,
+} from "../../_components/estilos";
 import { cambiarEstadoObraAction } from "../actions";
 
 export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[id]">) {
@@ -46,15 +50,15 @@ export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <h1 className={TITULO}>{obra.nombre}</h1>
-          <p className="text-sm text-slate-600">
+          <p className="text-base text-slate-700">
             Cliente:{" "}
             <Link href={`/dashboard/clientes/${obra.cliente.id}`} className="font-medium hover:underline">
               {obra.cliente.nombre}
             </Link>
           </p>
-          <div className="flex gap-2">
-            <Etiqueta>{ETIQUETAS_TIPO_OBRA[obra.tipo]}</Etiqueta>
-            <Etiqueta tono="azul">{ETIQUETAS_ESTADO_OBRA[obra.estado]}</Etiqueta>
+          <div className="flex flex-wrap items-center gap-2">
+            <EstadoObraEtiqueta estado={obra.estado} />
+            <Categoria>{ETIQUETAS_TIPO_OBRA[obra.tipo]}</Categoria>
           </div>
         </div>
         <Link href={`/dashboard/obras/${obra.id}/editar`} className={BOTON_SECUNDARIO}>
@@ -65,22 +69,22 @@ export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[
       <dl className={`${TARJETA} grid gap-3 sm:grid-cols-2`}>
         {datos.map(([etiqueta, valor]) => (
           <div key={etiqueta}>
-            <dt className="text-xs uppercase tracking-wide text-slate-500">{etiqueta}</dt>
-            <dd className="whitespace-pre-line text-sm text-slate-900">{valor}</dd>
+            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">{etiqueta}</dt>
+            <dd className="whitespace-pre-line text-base text-slate-900">{valor}</dd>
           </div>
         ))}
       </dl>
 
       <form action={cambiarEstadoObraAction.bind(null, obra.id)} className="flex flex-wrap items-end gap-2">
         <div className="space-y-1">
-          <label htmlFor="estado" className="text-sm font-medium text-slate-700">
+          <label htmlFor="estado" className="text-sm font-medium text-slate-800">
             Cambiar estado
           </label>
           <select
             id="estado"
             name="estado"
             defaultValue={obra.estado}
-            className="block rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
+            className={`${INPUT} w-auto`}
           >
             {ESTADOS_OBRA.map((e) => (
               <option key={e} value={e}>
@@ -96,25 +100,25 @@ export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-medium text-slate-900">Presupuestos</h2>
+          <h2 className={SUBTITULO}>Presupuestos</h2>
           <Link href={`/dashboard/presupuestos/nuevo?obraId=${obra.id}`} className={BOTON_PRIMARIO}>
             Nuevo presupuesto
           </Link>
         </div>
         {obra.presupuestos.length === 0 ? (
-          <p className="text-sm text-slate-500">Esta obra todavía no tiene presupuestos.</p>
+          <p className={TEXTO_SECUNDARIO}>Esta obra todavía no tiene presupuestos.</p>
         ) : (
           <ul className="space-y-2">
             {obra.presupuestos.map((p) => (
               <li key={p.id} className={`${TARJETA} flex flex-wrap items-center justify-between gap-2`}>
-                <Link href={`/dashboard/presupuestos/${p.id}`} className="font-medium text-slate-900 hover:underline">
+                <Link href={`/dashboard/presupuestos/${p.id}`} className={TITULO_TARJETA}>
                   {p.referencia ?? "Sin referencia"}
                 </Link>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm text-slate-700">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="text-base font-bold text-slate-900">
                     {formatearEuros(calcularTotales(p.baseCentimos, p.ivaPorcentaje).totalCentimos)}
                   </span>
-                  <EtiquetaEstadoPresupuesto estado={estadoVisible(p, hoy)} />
+                  <EstadoPresupuestoEtiqueta estado={estadoVisible(p, hoy)} />
                 </div>
               </li>
             ))}
@@ -124,13 +128,13 @@ export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-medium text-slate-900">Legalizaciones</h2>
+          <h2 className={SUBTITULO}>Legalizaciones</h2>
           <Link href={`/dashboard/legalizaciones/nuevo?obraId=${obra.id}`} className={BOTON_PRIMARIO}>
             Nuevo expediente
           </Link>
         </div>
         {obra.expedientes.length === 0 ? (
-          <p className="text-sm text-slate-500">Esta obra todavía no tiene expedientes de legalización.</p>
+          <p className={TEXTO_SECUNDARIO}>Esta obra todavía no tiene expedientes de legalización.</p>
         ) : (
           <ul className="space-y-2">
             {obra.expedientes.map((expediente) => {
@@ -139,16 +143,14 @@ export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[
                 <li key={expediente.id} className={`${TARJETA} flex flex-wrap items-center justify-between gap-2`}>
                   <Link
                     href={`/dashboard/legalizaciones/${expediente.id}`}
-                    className="font-medium text-slate-900 hover:underline"
+                    className={TITULO_TARJETA}
                   >
                     {ETIQUETAS_TIPO_INSTALACION[expediente.tipoInstalacion]}
                     {expediente.esCampana ? " (campaña)" : ""}
                   </Link>
-                  <div className="flex gap-2">
-                    <Etiqueta tono="azul">{ETIQUETAS_ESTADO_EXPEDIENTE[expediente.estado]}</Etiqueta>
-                    <Etiqueta tono={avance.completo ? "verde" : "ambar"}>
-                      {avance.recibidos}/{avance.total}
-                    </Etiqueta>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <EstadoExpedienteEtiqueta estado={expediente.estado} />
+                    <Progreso recibidos={avance.recibidos} total={avance.total} />
                   </div>
                 </li>
               );

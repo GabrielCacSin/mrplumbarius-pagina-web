@@ -9,10 +9,17 @@ import {
   transicionesPermitidas,
   type EstadoPresupuesto,
 } from "@/lib/domain/presupuesto";
-import { BOTON_PRIMARIO, BOTON_SECUNDARIO, INPUT, TARJETA, TITULO } from "../../_components/estilos";
-import { Etiqueta } from "../../_components/etiqueta";
+import { EstadoPresupuestoEtiqueta } from "../../_components/estados";
+import {
+  BOTON_PRIMARIO,
+  BOTON_SECUNDARIO,
+  INPUT,
+  SUBTITULO,
+  TARJETA,
+  TEXTO_SECUNDARIO,
+  TITULO,
+} from "../../_components/estilos";
 import { cambiarEstadoPresupuestoAction } from "../actions";
-import { EtiquetaEstadoPresupuesto } from "../etiqueta-estado";
 
 function textoTransicion(desde: EstadoPresupuesto, hacia: EstadoPresupuesto): string {
   if (hacia === "ENVIADO") {
@@ -49,7 +56,7 @@ export default async function PresupuestoFichaPage(props: PageProps<"/dashboard/
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <h1 className={TITULO}>Presupuesto {presupuesto.referencia ?? "sin referencia"}</h1>
-          <p className="text-sm text-slate-600">
+          <p className="text-base text-slate-700">
             <Link href={`/dashboard/obras/${presupuesto.obra.id}`} className="font-medium hover:underline">
               {presupuesto.obra.nombre}
             </Link>{" "}
@@ -59,8 +66,8 @@ export default async function PresupuestoFichaPage(props: PageProps<"/dashboard/
             </Link>
           </p>
           <div className="flex flex-wrap gap-2">
-            <EtiquetaEstadoPresupuesto estado={estadoVisible(presupuesto, hoy)} />
-            {dias !== null && <Etiqueta>Enviado hace {dias} días</Etiqueta>}
+            <EstadoPresupuestoEtiqueta estado={estadoVisible(presupuesto, hoy)} />
+            {dias !== null && <span className={TEXTO_SECUNDARIO}>Enviado hace {dias} días</span>}
           </div>
         </div>
         <Link href={`/dashboard/presupuestos/${presupuesto.id}/editar`} className={BOTON_SECUNDARIO}>
@@ -71,14 +78,14 @@ export default async function PresupuestoFichaPage(props: PageProps<"/dashboard/
       <dl className={`${TARJETA} grid gap-3 sm:grid-cols-2`}>
         {datos.map(([etiqueta, valor]) => (
           <div key={etiqueta}>
-            <dt className="text-xs uppercase tracking-wide text-slate-500">{etiqueta}</dt>
-            <dd className="whitespace-pre-line text-sm text-slate-900">{valor}</dd>
+            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">{etiqueta}</dt>
+            <dd className="whitespace-pre-line text-base text-slate-900">{valor}</dd>
           </div>
         ))}
       </dl>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-medium text-slate-900">Seguimiento</h2>
+        <h2 className={SUBTITULO}>Seguimiento</h2>
         {transicionesPermitidas(presupuesto.estado).map((hacia) => (
           <form
             key={hacia}
@@ -86,7 +93,7 @@ export default async function PresupuestoFichaPage(props: PageProps<"/dashboard/
             className="flex flex-wrap items-end gap-2"
           >
             <div className="space-y-1">
-              <label htmlFor={`fecha-${hacia}`} className="text-xs text-slate-500">
+              <label htmlFor={`fecha-${hacia}`} className="text-sm font-medium text-slate-800">
                 Fecha
               </label>
               <input
