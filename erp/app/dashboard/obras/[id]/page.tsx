@@ -1,20 +1,27 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
-import { formatearFecha } from "@/lib/domain/fechas";
+import { calcularTotales, formatearEuros } from "@/lib/domain/dinero";
+import { formatearFecha, hoyMadrid } from "@/lib/domain/fechas";
+import { estadoVisible } from "@/lib/domain/presupuesto";
 import { ESTADOS_OBRA } from "@/lib/enums";
 import { ETIQUETAS_ESTADO_OBRA, ETIQUETAS_TIPO_OBRA } from "@/lib/etiquetas";
-import { BOTON_SECUNDARIO, TARJETA, TITULO } from "../../_components/estilos";
+import { BOTON_PRIMARIO, BOTON_SECUNDARIO, TARJETA, TITULO } from "../../_components/estilos";
 import { Etiqueta } from "../../_components/etiqueta";
+import { EtiquetaEstadoPresupuesto } from "../../presupuestos/etiqueta-estado";
 import { cambiarEstadoObraAction } from "../actions";
 
 export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[id]">) {
   const { id } = await props.params;
   const obra = await prisma.obra.findUnique({
     where: { id },
-    include: { cliente: { select: { id: true, nombre: true } } },
+    include: {
+      cliente: { select: { id: true, nombre: true } },
+      presupuestos: { orderBy: { fechaEmision: "desc" } },
+    },
   });
   if (!obra) notFound();
+  const hoy = hoyMadrid();
 
   const datos: [string, string][] = [
     ["Dirección", obra.direccion ?? "—"],
@@ -76,6 +83,34 @@ export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[
           Guardar estado
         </button>
       </form>
+
+      <section className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-medium text-slate-900">Presupuestos</h2>
+          <Link href={`/dashboard/presupuestos/nuevo?obraId=${obra.id}`} className={BOTON_PRIMARIO}>
+            Nuevo presupuesto
+          </Link>
+        </div>
+        {obra.presupuestos.length === 0 ? (
+          <p className="text-sm text-slate-500">Esta obra todavía no tiene presupuestos.</p>
+        ) : (
+          <ul className="space-y-2">
+            {obra.presupuestos.map((p) => (
+              <li key={p.id} className={`${TARJETA} flex flex-wrap items-center justify-between gap-2`}>
+                <Link href={`/dashboard/presupuestos/${p.id}`} className="font-medium text-slate-900 hover:underline">
+                  {p.referencia ?? "Sin referencia"}
+                </Link>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-slate-700">
+                    {formatearEuros(calcularTotales(p.baseCentimos, p.ivaPorcentaje).totalCentimos)}
+                  </span>
+                  <EtiquetaEstadoPresupuesto estado={estadoVisible(p, hoy)} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { valoresDe } from "@/lib/formularios";
 import { requireUser } from "@/lib/guard";
 import { buscarDuplicados, normalizarEmail, normalizarTelefono } from "@/lib/domain/duplicados";
 import { erroresPorCampo } from "@/lib/validation/comunes";
@@ -18,14 +19,6 @@ export type EstadoClienteForm = EstadoForm & {
     motivos: string[];
   }[];
 };
-
-function valoresDe(formData: FormData): Record<string, string> {
-  const valores: Record<string, string> = {};
-  for (const [clave, valor] of formData.entries()) {
-    if (typeof valor === "string" && !clave.startsWith("$ACTION")) valores[clave] = valor;
-  }
-  return valores;
-}
 
 function paraGuardar(datos: DatosCliente) {
   return {

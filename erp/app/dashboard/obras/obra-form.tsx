@@ -22,7 +22,7 @@ export function ObraForm({
   const valor = (campo: string) => estado.valores?.[campo] ?? inicial?.[campo] ?? "";
 
   return (
-    <form action={formAction} className="max-w-xl space-y-4">
+    <form key={JSON.stringify(estado.valores ?? {})} action={formAction} className="max-w-xl space-y-4">
       {estado.error && <p className="text-sm text-red-600">{estado.error}</p>}
 
       <Campo etiqueta="Cliente" nombre="clienteId" errores={estado.errores?.clienteId}>

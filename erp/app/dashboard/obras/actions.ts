@@ -4,19 +4,12 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
+import { valoresDe } from "@/lib/formularios";
 import { requireUser } from "@/lib/guard";
 import { ESTADOS_OBRA } from "@/lib/enums";
 import { erroresPorCampo } from "@/lib/validation/comunes";
 import { esquemaObra, type DatosObra } from "@/lib/validation/obra";
 import type { EstadoForm } from "../_components/estado-form";
-
-function valoresDe(formData: FormData): Record<string, string> {
-  const valores: Record<string, string> = {};
-  for (const [clave, valor] of formData.entries()) {
-    if (typeof valor === "string" && !clave.startsWith("$ACTION")) valores[clave] = valor;
-  }
-  return valores;
-}
 
 function paraGuardar(datos: DatosObra) {
   return {
