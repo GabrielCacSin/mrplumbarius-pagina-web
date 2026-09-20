@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { BOTON_PRIMARIO, BOTON_SECUNDARIO, INPUT } from "../../_components/estilos";
-import { Etiqueta } from "../../_components/etiqueta";
+import { Alerta, Estado } from "../../_components/etiqueta";
 import {
   confirmarImportacionAction,
   previsualizarImportacionAction,
@@ -31,12 +31,12 @@ export function ImportarCsv() {
             Archivo CSV
           </label>
           <input id="archivo" name="archivo" type="file" accept=".csv,text/csv" className={INPUT} />
-          <p className="text-xs text-slate-500">
+          <p className="text-sm text-slate-600">
             En Excel: Archivo → Guardar como → CSV. Columnas reconocidas: nombre (o cliente, razón social),
             teléfono, email, dirección y localidad.
           </p>
         </div>
-        {previa.error && <p className="text-sm text-red-600">{previa.error}</p>}
+        {previa.error && <p className="text-sm font-medium text-red-700">{previa.error}</p>}
         <button type="submit" disabled={cargando} className={BOTON_SECUNDARIO}>
           Ver vista previa
         </button>
@@ -55,8 +55,8 @@ export function ImportarCsv() {
           )}
 
           <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-            <table className="min-w-full text-sm">
-              <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
+            <table className="min-w-full text-base">
+              <thead className="bg-slate-100 text-left text-xs font-semibold uppercase tracking-wide text-slate-700">
                 <tr>
                   <th className="px-3 py-2">Línea</th>
                   <th className="px-3 py-2">Nombre</th>
@@ -68,17 +68,17 @@ export function ImportarCsv() {
               <tbody className="divide-y divide-slate-100">
                 {vista.filas.map((fila) => (
                   <tr key={fila.numeroLinea}>
-                    <td className="px-3 py-2 text-slate-500">{fila.numeroLinea}</td>
+                    <td className="px-3 py-2 text-slate-600">{fila.numeroLinea}</td>
                     <td className="px-3 py-2">{fila.datos.nombre}</td>
                     <td className="px-3 py-2">{fila.datos.telefono ?? "—"}</td>
                     <td className="px-3 py-2">{fila.datos.email ?? "—"}</td>
                     <td className="px-3 py-2">
                       {fila.estado === "nueva" ? (
-                        <Etiqueta tono="verde">Nueva</Etiqueta>
+                        <Estado tono="verde">Nueva</Estado>
                       ) : (
                         <span>
-                          <Etiqueta tono="ambar">Duplicada</Etiqueta>{" "}
-                          <span className="text-xs text-slate-500">{fila.motivo}</span>
+                          <Alerta nivel="atencion">Duplicada</Alerta>{" "}
+                          <span className="text-sm text-slate-700">{fila.motivo}</span>
                         </span>
                       )}
                     </td>
@@ -86,13 +86,13 @@ export function ImportarCsv() {
                 ))}
                 {vista.invalidas.map((fila) => (
                   <tr key={`invalida-${fila.numeroLinea}`}>
-                    <td className="px-3 py-2 text-slate-500">{fila.numeroLinea}</td>
-                    <td className="px-3 py-2 text-slate-400" colSpan={3}>
+                    <td className="px-3 py-2 text-slate-600">{fila.numeroLinea}</td>
+                    <td className="px-3 py-2 text-slate-600" colSpan={3}>
                       —
                     </td>
                     <td className="px-3 py-2">
-                      <Etiqueta tono="rojo">No válida</Etiqueta>{" "}
-                      <span className="text-xs text-slate-500">{fila.motivo}</span>
+                      <Alerta nivel="critica">No válida</Alerta>{" "}
+                      <span className="text-sm text-slate-700">{fila.motivo}</span>
                     </td>
                   </tr>
                 ))}
@@ -102,7 +102,7 @@ export function ImportarCsv() {
 
           <form action={accionConfirmar} className="space-y-2">
             <input type="hidden" name="payload" value={vista.payload} />
-            {confirmacion.error && <p className="text-sm text-red-600">{confirmacion.error}</p>}
+            {confirmacion.error && <p className="text-sm font-medium text-red-700">{confirmacion.error}</p>}
             <button type="submit" disabled={confirmando || nuevas === 0} className={BOTON_PRIMARIO}>
               {nuevas === 1 ? "Importar 1 cliente nuevo" : `Importar ${nuevas} clientes nuevos`}
             </button>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { BOTON_PRIMARIO, INPUT } from "@/app/dashboard/_components/estilos";
 import { loginAction, type LoginState } from "./actions";
 
 const initialState: LoginState = {};
@@ -9,15 +10,18 @@ export default function LoginPage() {
   const [state, formAction, pending] = useActionState(loginAction, initialState);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50">
+    <main className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
       <form
         action={formAction}
-        className="w-full max-w-sm space-y-4 rounded-lg bg-white p-8 shadow-md"
+        className="w-full max-w-sm space-y-5 rounded-lg border border-slate-300 bg-white p-8 shadow-md"
       >
-        <h1 className="text-xl font-semibold text-slate-900">Acceso empleados</h1>
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wide text-blue-800">MR Plumbarius</p>
+          <h1 className="text-2xl font-bold text-slate-900">Acceso empleados</h1>
+        </div>
 
         <div className="space-y-1">
-          <label htmlFor="email" className="text-sm font-medium text-slate-700">
+          <label htmlFor="email" className="text-sm font-medium text-slate-800">
             Email
           </label>
           <input
@@ -25,12 +29,12 @@ export default function LoginPage() {
             name="email"
             type="email"
             required
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+            className={INPUT}
           />
         </div>
 
         <div className="space-y-1">
-          <label htmlFor="password" className="text-sm font-medium text-slate-700">
+          <label htmlFor="password" className="text-sm font-medium text-slate-800">
             Contraseña
           </label>
           <input
@@ -38,7 +42,7 @@ export default function LoginPage() {
             name="password"
             type="password"
             required
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+            className={INPUT}
           />
         </div>
 
@@ -47,7 +51,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={pending}
-          className="w-full rounded-md bg-slate-900 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className={`${BOTON_PRIMARIO} w-full`}
         >
           {pending ? "Entrando..." : "Entrar"}
         </button>

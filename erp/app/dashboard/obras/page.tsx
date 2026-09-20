@@ -2,8 +2,9 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { ESTADOS_OBRA } from "@/lib/enums";
 import { ETIQUETAS_ESTADO_OBRA, ETIQUETAS_TIPO_OBRA } from "@/lib/etiquetas";
-import { BOTON_PRIMARIO, TARJETA, TITULO } from "../_components/estilos";
-import { Etiqueta } from "../_components/etiqueta";
+import { Categoria } from "../_components/etiqueta";
+import { EstadoObraEtiqueta } from "../_components/estados";
+import { BOTON_PRIMARIO, TARJETA, TEXTO_SECUNDARIO, TITULO, TITULO_TARJETA, chipFiltro } from "../_components/estilos";
 
 export default async function ObrasPage(props: PageProps<"/dashboard/obras">) {
   const parametros = await props.searchParams;
@@ -16,11 +17,6 @@ export default async function ObrasPage(props: PageProps<"/dashboard/obras">) {
     include: { cliente: { select: { id: true, nombre: true } } },
   });
 
-  const filtro = (activo: boolean) =>
-    `rounded-full border px-3 py-1 text-sm ${
-      activo ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-white text-slate-700"
-    }`;
-
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -31,33 +27,35 @@ export default async function ObrasPage(props: PageProps<"/dashboard/obras">) {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Link href="/dashboard/obras" className={filtro(!estado)}>
+        <Link href="/dashboard/obras" className={chipFiltro(!estado)}>
           Todas
         </Link>
         {ESTADOS_OBRA.map((e) => (
-          <Link key={e} href={`/dashboard/obras?estado=${e}`} className={filtro(estado === e)}>
+          <Link key={e} href={`/dashboard/obras?estado=${e}`} className={chipFiltro(estado === e)}>
             {ETIQUETAS_ESTADO_OBRA[e]}
           </Link>
         ))}
       </div>
 
       {obras.length === 0 ? (
-        <p className="text-sm text-slate-500">No hay obras en este estado.</p>
+        <p className={TEXTO_SECUNDARIO}>No hay obras en este estado.</p>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {obras.map((obra) => (
-            <li key={obra.id} className={TARJETA}>
-              <Link href={`/dashboard/obras/${obra.id}`} className="font-medium text-slate-900 hover:underline">
-                {obra.nombre}
-              </Link>
-              <p className="text-sm text-slate-600">
-                <Link href={`/dashboard/clientes/${obra.cliente.id}`} className="hover:underline">
-                  {obra.cliente.nombre}
+            <li key={obra.id} className={`${TARJETA} space-y-3`}>
+              <div>
+                <Link href={`/dashboard/obras/${obra.id}`} className={TITULO_TARJETA}>
+                  {obra.nombre}
                 </Link>
-              </p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <Etiqueta>{ETIQUETAS_TIPO_OBRA[obra.tipo]}</Etiqueta>
-                <Etiqueta tono="azul">{ETIQUETAS_ESTADO_OBRA[obra.estado]}</Etiqueta>
+                <p className="text-base text-slate-700">
+                  <Link href={`/dashboard/clientes/${obra.cliente.id}`} className="hover:underline">
+                    {obra.cliente.nombre}
+                  </Link>
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <EstadoObraEtiqueta estado={obra.estado} />
+                <Categoria>{ETIQUETAS_TIPO_OBRA[obra.tipo]}</Categoria>
               </div>
             </li>
           ))}

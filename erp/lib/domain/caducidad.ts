@@ -14,6 +14,12 @@ export function clasificarCaducidad(
   return { clase: "FUTURA", diasRestantes };
 }
 
+export function textoDias(dias: number): string {
+  if (dias < 0) return dias === -1 ? "Venció ayer" : `Venció hace ${-dias} días`;
+  if (dias === 0) return "Vence hoy";
+  return dias === 1 ? "Vence mañana" : `Vence en ${dias} días`;
+}
+
 export function agruparCaducidades<T extends ConVencimiento>(
   items: T[],
   hoy: Date,

@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { normalizarTelefono } from "@/lib/domain/duplicados";
 import { ETIQUETAS_TIPO_CLIENTE } from "@/lib/etiquetas";
 import { BOTON_PRIMARIO, BOTON_SECUNDARIO, INPUT, TARJETA, TITULO } from "../_components/estilos";
-import { Etiqueta } from "../_components/etiqueta";
+import { Categoria } from "../_components/etiqueta";
 
 export default async function ClientesPage(props: PageProps<"/dashboard/clientes">) {
   const parametros = await props.searchParams;
@@ -68,20 +68,20 @@ export default async function ClientesPage(props: PageProps<"/dashboard/clientes
       </form>
 
       {clientes.length === 0 ? (
-        <p className="text-sm text-slate-500">No hay clientes que coincidan.</p>
+        <p className="text-sm text-slate-600">No hay clientes que coincidan.</p>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {clientes.map((cliente) => (
             <li key={cliente.id} className={TARJETA}>
               <Link
                 href={`/dashboard/clientes/${cliente.id}`}
-                className="font-medium text-slate-900 hover:underline"
+                className="text-lg font-semibold text-slate-900 hover:underline"
               >
                 {cliente.nombre}
               </Link>
               <div className="mt-1 flex flex-wrap items-center gap-2">
-                <Etiqueta tono="azul">{ETIQUETAS_TIPO_CLIENTE[cliente.tipo]}</Etiqueta>
-                <span className="text-xs text-slate-500">
+                <Categoria>{ETIQUETAS_TIPO_CLIENTE[cliente.tipo]}</Categoria>
+                <span className="text-sm text-slate-600">
                   {cliente._count.obras === 1 ? "1 obra" : `${cliente._count.obras} obras`}
                 </span>
               </div>

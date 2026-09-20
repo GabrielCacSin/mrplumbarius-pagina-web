@@ -3,8 +3,9 @@ import { prisma } from "@/lib/db";
 import { progreso } from "@/lib/domain/expediente";
 import { ESTADOS_EXPEDIENTE } from "@/lib/enums";
 import { ETIQUETAS_ESTADO_EXPEDIENTE, ETIQUETAS_TIPO_INSTALACION } from "@/lib/etiquetas";
-import { BOTON_PRIMARIO, TARJETA, TITULO } from "../_components/estilos";
-import { Etiqueta } from "../_components/etiqueta";
+import { EstadoExpedienteEtiqueta } from "../_components/estados";
+import { Categoria, Progreso } from "../_components/etiqueta";
+import { BOTON_PRIMARIO, TARJETA, TEXTO_SECUNDARIO, TITULO, TITULO_TARJETA, chipFiltro } from "../_components/estilos";
 
 export default async function LegalizacionesPage(props: PageProps<"/dashboard/legalizaciones">) {
   const parametros = await props.searchParams;
@@ -20,11 +21,6 @@ export default async function LegalizacionesPage(props: PageProps<"/dashboard/le
     },
   });
 
-  const filtro = (activo: boolean) =>
-    `rounded-full border px-3 py-1 text-sm ${
-      activo ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-white text-slate-700"
-    }`;
-
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -35,39 +31,36 @@ export default async function LegalizacionesPage(props: PageProps<"/dashboard/le
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Link href="/dashboard/legalizaciones" className={filtro(!estado)}>
+        <Link href="/dashboard/legalizaciones" className={chipFiltro(!estado)}>
           Todos
         </Link>
         {ESTADOS_EXPEDIENTE.map((e) => (
-          <Link key={e} href={`/dashboard/legalizaciones?estado=${e}`} className={filtro(estado === e)}>
+          <Link key={e} href={`/dashboard/legalizaciones?estado=${e}`} className={chipFiltro(estado === e)}>
             {ETIQUETAS_ESTADO_EXPEDIENTE[e]}
           </Link>
         ))}
       </div>
 
       {expedientes.length === 0 ? (
-        <p className="text-sm text-slate-500">No hay expedientes en este estado.</p>
+        <p className={TEXTO_SECUNDARIO}>No hay expedientes en este estado.</p>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {expedientes.map((expediente) => {
             const avance = progreso(expediente.documentos);
             return (
-              <li key={expediente.id} className={TARJETA}>
-                <Link
-                  href={`/dashboard/legalizaciones/${expediente.id}`}
-                  className="font-medium text-slate-900 hover:underline"
-                >
-                  {expediente.obra.nombre}
-                </Link>
-                <p className="text-sm text-slate-600">{expediente.obra.cliente.nombre}</p>
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <Etiqueta>{ETIQUETAS_TIPO_INSTALACION[expediente.tipoInstalacion]}</Etiqueta>
-                  <Etiqueta tono="azul">{ETIQUETAS_ESTADO_EXPEDIENTE[expediente.estado]}</Etiqueta>
-                  {expediente.esCampana && <Etiqueta tono="ambar">Campaña</Etiqueta>}
-                  <Etiqueta tono={avance.completo ? "verde" : "ambar"}>
-                    {avance.recibidos}/{avance.total}
-                  </Etiqueta>
+              <li key={expediente.id} className={`${TARJETA} space-y-3`}>
+                <div>
+                  <Link href={`/dashboard/legalizaciones/${expediente.id}`} className={TITULO_TARJETA}>
+                    {expediente.obra.nombre}
+                  </Link>
+                  <p className={TEXTO_SECUNDARIO}>{expediente.obra.cliente.nombre}</p>
                 </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <EstadoExpedienteEtiqueta estado={expediente.estado} />
+                  <Categoria>{ETIQUETAS_TIPO_INSTALACION[expediente.tipoInstalacion]}</Categoria>
+                  {expediente.esCampana && <Categoria>Campaña</Categoria>}
+                </div>
+                <Progreso recibidos={avance.recibidos} total={avance.total} />
               </li>
             );
           })}

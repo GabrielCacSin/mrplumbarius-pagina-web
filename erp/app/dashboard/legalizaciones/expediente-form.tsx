@@ -25,7 +25,7 @@ export function ExpedienteForm({
 
   return (
     <form key={JSON.stringify(estado.valores ?? {})} action={formAction} className="max-w-xl space-y-4">
-      {estado.error && <p className="text-sm text-red-600">{estado.error}</p>}
+      {estado.error && <p className="text-sm font-medium text-red-700">{estado.error}</p>}
 
       {modo === "crear" && (
         <Campo etiqueta="Obra" nombre="obraId" errores={estado.errores?.obraId}>

@@ -13,12 +13,12 @@ export function Campo({
 }) {
   return (
     <div className="space-y-1">
-      <label htmlFor={nombre} className="text-sm font-medium text-slate-700">
+      <label htmlFor={nombre} className="text-sm font-medium text-slate-800">
         {etiqueta}
       </label>
       {children}
       {errores?.map((mensaje) => (
-        <p key={mensaje} className="text-sm text-red-600">
+        <p key={mensaje} className="text-sm font-medium text-red-700">
           {mensaje}
         </p>
       ))}
