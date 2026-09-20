@@ -78,4 +78,8 @@ test("un presupuesto enviado hace más de siete días pide seguimiento", async (
   await iniciarSesion(page, ADMIN.email, ADMIN.password);
   await page.goto("/dashboard/presupuestos?estado=ENVIADO");
   await expect(page.getByText(/Sin respuesta \d+ días/).first()).toBeVisible();
+
+  await page.goto("/dashboard");
+  const bloque = page.getByRole("region", { name: "Presupuestos sin respuesta" });
+  await expect(bloque.getByRole("link", { name: "E2E-002" })).toBeVisible();
 });

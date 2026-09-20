@@ -40,6 +40,13 @@ test("el panel separa vencidas, próximas y futuras, y permite renovar y elimina
   await expect(proximas.getByText("Vence en 5 días")).toBeVisible();
   await expect(futuras.getByText("E2E Futura")).toBeVisible();
 
+  await page.goto("/dashboard");
+  const avisos = page.getByRole("region", { name: "Caducidades" });
+  await expect(avisos.getByText("E2E Vencida")).toBeVisible();
+  await expect(avisos.getByText("E2E Próxima")).toBeVisible();
+  await expect(avisos.getByText("E2E Futura")).toHaveCount(0);
+
+  await page.goto("/dashboard/caducidades");
   await vencidas.getByRole("link", { name: "E2E Vencida" }).click();
   await page.getByLabel("Fecha de vencimiento").fill(enDias(300));
   await page.getByRole("button", { name: "Guardar cambios" }).click();

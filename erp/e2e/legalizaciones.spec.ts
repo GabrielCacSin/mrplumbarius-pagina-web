@@ -61,4 +61,9 @@ test("una campaña añade el justificante bancario al checklist", async ({ page 
   const documentacion = page.getByRole("region", { name: "Documentación" });
   await expect(documentacion.getByRole("listitem")).toHaveCount(8);
   await expect(documentacion.getByText("Justificante bancario")).toBeVisible();
+
+  await page.goto("/dashboard");
+  const bloque = page.getByRole("region", { name: "Legalizaciones pendientes" });
+  await expect(bloque.getByRole("link", { name: "E2E Obra Campana" })).toBeVisible();
+  await expect(bloque.getByText("0/8")).toBeVisible();
 });
