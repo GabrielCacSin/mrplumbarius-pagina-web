@@ -11,6 +11,7 @@ const NAV_ITEMS: ItemNav[] = [
   { href: "/dashboard/legalizaciones", label: "Legalizaciones" },
   { href: "/dashboard/caducidades", label: "Caducidades" },
   { href: "/dashboard/proveedores", label: "Proveedores", seccion: "Compras" },
+  { href: "/dashboard/ofertas", label: "Ofertas" },
   { href: "/dashboard/gastos", label: "Gastos" },
 ];
 
