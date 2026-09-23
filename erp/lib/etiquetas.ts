@@ -1,9 +1,12 @@
 import type {
+  CategoriaGasto,
   EstadoExpediente,
+  EstadoOferta,
   EstadoObra,
   EstadoPresupuesto,
   TipoCaducidad,
   TipoCliente,
+  TipoDocumentoGasto,
   TipoInstalacion,
   TipoObra,
 } from "./enums";
@@ -67,4 +70,25 @@ export const ETIQUETAS_ESTADO_EXPEDIENTE: Record<EstadoExpediente, string> = {
   ABIERTO: "Abierto",
   PRESENTADO: "Presentado",
   CERRADO: "Cerrado",
+};
+
+export const ETIQUETAS_CATEGORIA_GASTO: Record<CategoriaGasto, string> = {
+  MATERIAL: "Material",
+  SUBCONTRATA: "Subcontrata",
+  ALQUILER_MAQUINARIA: "Alquiler de maquinaria",
+  DESPLAZAMIENTO: "Desplazamiento",
+  OTRO: "Otro",
+};
+
+export const ETIQUETAS_TIPO_DOCUMENTO_GASTO: Record<TipoDocumentoGasto, string> = {
+  ALBARAN: "Albarán",
+  FACTURA: "Factura",
+  TICKET: "Ticket",
+};
+
+export const ETIQUETAS_ESTADO_OFERTA: Record<EstadoOferta, string> = {
+  SOLICITADA: "Solicitada",
+  RECIBIDA: "Recibida",
+  ELEGIDA: "Elegida",
+  DESCARTADA: "Descartada",
 };

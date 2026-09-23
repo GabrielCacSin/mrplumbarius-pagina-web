@@ -130,6 +130,9 @@ model Obra {
   notas        String?       @db.Text
   presupuestos Presupuesto[]
   expedientes  Expediente[]
+  gastos       Gasto[]
+  ofertas      OfertaProveedor[]
+  cobros       Cobro[]
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 
@@ -155,6 +158,7 @@ model Presupuesto {
   notas             String?           @db.Text
   creadoPorId       String?
   creadoPor         User?             @relation(fields: [creadoPorId], references: [id], onDelete: SetNull)
+  cobros            Cobro[]
   createdAt         DateTime          @default(now())
   updatedAt         DateTime          @updatedAt
 
@@ -207,4 +211,108 @@ model ExpedienteDocumento {
 
   @@unique([expedienteId, tipo])
   @@map("expediente_documentos")
+}
+
+enum CategoriaGasto {
+  MATERIAL
+  SUBCONTRATA
+  ALQUILER_MAQUINARIA
+  DESPLAZAMIENTO
+  OTRO
+}
+
+enum TipoDocumentoGasto {
+  ALBARAN
+  FACTURA
+  TICKET
+}
+
+enum EstadoOferta {
+  SOLICITADA
+  RECIBIDA
+  ELEGIDA
+  DESCARTADA
+}
+
+model Proveedor {
+  id        String            @id @default(cuid())
+  nombre    String
+  telefono  String?
+  email     String?
+  notas     String?           @db.Text
+  activo    Boolean           @default(true)
+  gastos    Gasto[]
+  ofertas   OfertaProveedor[]
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  @@index([nombre])
+  @@map("proveedores")
+}
+
+model Gasto {
+  id                  String             @id @default(cuid())
+  obraId              String
+  obra                Obra               @relation(fields: [obraId], references: [id], onDelete: Restrict)
+  proveedorId         String?
+  proveedor           Proveedor?         @relation(fields: [proveedorId], references: [id], onDelete: SetNull)
+  concepto            String
+  categoria           CategoriaGasto     @default(MATERIAL)
+  tipoDocumento       TipoDocumentoGasto @default(ALBARAN)
+  referenciaDocumento String?
+  fecha               DateTime           @db.Date
+  baseCentimos        Int
+  ivaPorcentaje       Int                @default(21)
+  vencimientoPago     DateTime?          @db.Date
+  fechaPago           DateTime?          @db.Date
+  notas               String?            @db.Text
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  @@unique([proveedorId, tipoDocumento, referenciaDocumento])
+  @@index([obraId])
+  @@index([fechaPago, vencimientoPago])
+  @@map("gastos")
+}
+
+model OfertaProveedor {
+  id              String       @id @default(cuid())
+  obraId          String
+  obra            Obra         @relation(fields: [obraId], references: [id], onDelete: Restrict)
+  proveedorId     String
+  proveedor       Proveedor    @relation(fields: [proveedorId], references: [id], onDelete: Restrict)
+  descripcion     String
+  referencia      String?
+  fechaSolicitud  DateTime     @db.Date
+  fechaRespuesta  DateTime?    @db.Date
+  validaHasta     DateTime?    @db.Date
+  importeCentimos Int?
+  estado          EstadoOferta @default(SOLICITADA)
+  notas           String?      @db.Text
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([obraId])
+  @@index([estado, fechaSolicitud])
+  @@map("ofertas_proveedor")
+}
+
+model Cobro {
+  id                String       @id @default(cuid())
+  obraId            String
+  obra              Obra         @relation(fields: [obraId], references: [id], onDelete: Restrict)
+  presupuestoId     String?
+  presupuesto       Presupuesto? @relation(fields: [presupuestoId], references: [id], onDelete: SetNull)
+  concepto          String
+  importeCentimos   Int
+  fechaVencimiento  DateTime     @db.Date
+  fechaCobro        DateTime?    @db.Date
+  referenciaFactura String?
+  notas             String?      @db.Text
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  @@index([obraId])
+  @@index([fechaCobro, fechaVencimiento])
+  @@map("cobros")
 }

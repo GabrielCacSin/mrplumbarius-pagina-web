@@ -21,10 +21,14 @@ export async function iniciarSesion(page: Page, email: string, password: string)
 
 // Todo lo que crean los tests empieza por "E2E" para poder limpiarlo sin tocar datos reales.
 export async function limpiarDatosE2E() {
+  await prisma.cobro.deleteMany({ where: { obra: { nombre: { startsWith: "E2E" } } } });
+  await prisma.gasto.deleteMany({ where: { obra: { nombre: { startsWith: "E2E" } } } });
+  await prisma.ofertaProveedor.deleteMany({ where: { obra: { nombre: { startsWith: "E2E" } } } });
   await prisma.expediente.deleteMany({ where: { obra: { nombre: { startsWith: "E2E" } } } });
   await prisma.presupuesto.deleteMany({ where: { obra: { nombre: { startsWith: "E2E" } } } });
   await prisma.obra.deleteMany({ where: { nombre: { startsWith: "E2E" } } });
   await prisma.cliente.deleteMany({ where: { nombre: { startsWith: "E2E" } } });
+  await prisma.proveedor.deleteMany({ where: { nombre: { startsWith: "E2E" } } });
   await prisma.caducidad.deleteMany({ where: { titulo: { startsWith: "E2E" } } });
 }
 
