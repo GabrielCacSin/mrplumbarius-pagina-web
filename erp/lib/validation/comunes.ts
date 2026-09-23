@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { eurosACentimos } from "../domain/dinero";
 import { parseFecha } from "../domain/fechas";
 
 export const textoObligatorio = (max: number, mensaje = "Obligatorio") =>
@@ -48,6 +49,17 @@ export const enteroEnRango = (min: number, max: number) =>
       .min(min, { error: `Mínimo ${min}` })
       .max(max, { error: `Máximo ${max}` }),
   );
+
+export const idObligatorio = (mensaje: string) => z.string().trim().min(1, { error: mensaje });
+
+export const importeCentimos = (opciones: { permitirCero?: boolean } = {}) =>
+  z
+    .string()
+    .refine((texto) => {
+      const centimos = eurosACentimos(texto);
+      return centimos !== null && (opciones.permitirCero ? centimos >= 0 : centimos > 0);
+    }, { error: "Importe no válido" })
+    .transform((texto) => eurosACentimos(texto)!);
 
 export function erroresPorCampo(error: z.ZodError): Record<string, string[] | undefined> {
   return z.flattenError(error).fieldErrors;
