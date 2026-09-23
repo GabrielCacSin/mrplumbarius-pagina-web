@@ -20,6 +20,7 @@ import {
   TITULO_TARJETA,
 } from "../../_components/estilos";
 import { cambiarEstadoObraAction } from "../actions";
+import { BloqueMargen } from "./_bloques/margen";
 
 export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[id]">) {
   const { id } = await props.params;
@@ -28,6 +29,7 @@ export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[
     include: {
       cliente: { select: { id: true, nombre: true } },
       presupuestos: { orderBy: { fechaEmision: "desc" } },
+      gastos: { orderBy: [{ fecha: "desc" }, { createdAt: "desc" }] },
       expedientes: {
         orderBy: { createdAt: "desc" },
         include: { documentos: { select: { recibido: true } } },
@@ -74,6 +76,8 @@ export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[
           </div>
         ))}
       </dl>
+
+      <BloqueMargen obraId={obra.id} presupuestos={obra.presupuestos} gastos={obra.gastos} />
 
       <form action={cambiarEstadoObraAction.bind(null, obra.id)} className="flex flex-wrap items-end gap-2">
         <div className="space-y-1">

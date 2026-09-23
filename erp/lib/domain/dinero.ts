@@ -41,6 +41,11 @@ export function formatearEuros(centimos: number): string {
   return `${signo}${euros},${cents} €`;
 }
 
+// Importe listo para un campo de formulario: coma decimal, sin símbolo ni separador de miles.
+export function centimosAInput(centimos: number): string {
+  return formatearEuros(centimos).replace(/[\s€.]/g, "");
+}
+
 export type Totales = {
   baseCentimos: number;
   ivaCentimos: number;
