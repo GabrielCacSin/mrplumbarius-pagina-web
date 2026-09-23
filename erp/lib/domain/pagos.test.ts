@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { agruparVencimientos, estadoVencimiento } from "./pagos";
+import { agruparVencimientos, estadoVencimiento, resumenCobros } from "./pagos";
 
 const hoy = new Date(Date.UTC(2026, 8, 23));
 const dia = (n: number) => new Date(Date.UTC(2026, 8, 23 + n));
@@ -37,5 +37,29 @@ describe("agruparVencimientos", () => {
     expect(grupos.otros.map((i) => i.id)).toEqual(["a", "f"]);
     expect(grupos.vencidos[0].dias).toBe(-9);
     expect(grupos.otros[1].dias).toBeNull();
+  });
+});
+
+describe("resumenCobros", () => {
+  it("separa lo programado, lo cobrado, lo pendiente y lo que falta por programar", () => {
+    expect(
+      resumenCobros(121000, [
+        { importeCentimos: 60500, cobrado: true },
+        { importeCentimos: 30250, cobrado: false },
+      ]),
+    ).toEqual({ programadoCentimos: 90750, cobradoCentimos: 60500, pendienteCentimos: 30250, sinProgramarCentimos: 30250 });
+  });
+
+  it("sin cobros todo el total aceptado queda sin programar", () => {
+    expect(resumenCobros(121000, [])).toEqual({
+      programadoCentimos: 0,
+      cobradoCentimos: 0,
+      pendienteCentimos: 0,
+      sinProgramarCentimos: 121000,
+    });
+  });
+
+  it("nunca devuelve un importe sin programar negativo", () => {
+    expect(resumenCobros(1000, [{ importeCentimos: 5000, cobrado: false }]).sinProgramarCentimos).toBe(0);
   });
 });

@@ -39,3 +39,25 @@ export function agruparVencimientos<T extends ConVencimiento>(
   }
   return grupos;
 }
+
+export type ResumenCobros = {
+  programadoCentimos: number;
+  cobradoCentimos: number;
+  pendienteCentimos: number;
+  sinProgramarCentimos: number;
+};
+
+// totalAceptadoCentimos incluye IVA, igual que los cobros (lo que entra en el banco).
+export function resumenCobros(
+  totalAceptadoCentimos: number,
+  cobros: { importeCentimos: number; cobrado: boolean }[],
+): ResumenCobros {
+  const programadoCentimos = cobros.reduce((total, c) => total + c.importeCentimos, 0);
+  const cobradoCentimos = cobros.filter((c) => c.cobrado).reduce((total, c) => total + c.importeCentimos, 0);
+  return {
+    programadoCentimos,
+    cobradoCentimos,
+    pendienteCentimos: programadoCentimos - cobradoCentimos,
+    sinProgramarCentimos: Math.max(0, totalAceptadoCentimos - programadoCentimos),
+  };
+}
