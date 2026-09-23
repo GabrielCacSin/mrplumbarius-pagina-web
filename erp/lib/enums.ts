@@ -49,3 +49,12 @@ export type TipoInstalacion = (typeof TIPOS_INSTALACION)[number];
 
 export const ESTADOS_EXPEDIENTE = ["ABIERTO", "PRESENTADO", "CERRADO"] as const;
 export type EstadoExpediente = (typeof ESTADOS_EXPEDIENTE)[number];
+
+export const CATEGORIAS_GASTO = ["MATERIAL", "SUBCONTRATA", "ALQUILER_MAQUINARIA", "DESPLAZAMIENTO", "OTRO"] as const;
+export type CategoriaGasto = (typeof CATEGORIAS_GASTO)[number];
+
+export const TIPOS_DOCUMENTO_GASTO = ["ALBARAN", "FACTURA", "TICKET"] as const;
+export type TipoDocumentoGasto = (typeof TIPOS_DOCUMENTO_GASTO)[number];
+
+export const ESTADOS_OFERTA = ["SOLICITADA", "RECIBIDA", "ELEGIDA", "DESCARTADA"] as const;
+export type EstadoOferta = (typeof ESTADOS_OFERTA)[number];

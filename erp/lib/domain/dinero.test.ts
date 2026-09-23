@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calcularTotales, eurosACentimos, formatearEuros } from "./dinero";
+import { calcularTotales, eurosACentimos, formatearEuros, centimosAInput } from "./dinero";
 
 describe("eurosACentimos", () => {
   it.each([
@@ -60,5 +60,18 @@ describe("calcularTotales", () => {
       ivaCentimos: 0,
       totalCentimos: 0,
     });
+  });
+});
+
+describe("centimosAInput", () => {
+  it("devuelve el importe con coma decimal, sin símbolo ni separador de miles", () => {
+    expect(centimosAInput(123456)).toBe("1234,56");
+    expect(centimosAInput(5)).toBe("0,05");
+    expect(centimosAInput(0)).toBe("0,00");
+    expect(centimosAInput(100000000)).toBe("1000000,00");
+  });
+
+  it("se puede volver a leer con eurosACentimos", () => {
+    expect(eurosACentimos(centimosAInput(123456))).toBe(123456);
   });
 });

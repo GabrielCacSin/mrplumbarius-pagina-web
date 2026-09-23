@@ -20,6 +20,9 @@ import {
   TITULO_TARJETA,
 } from "../../_components/estilos";
 import { cambiarEstadoObraAction } from "../actions";
+import { BloqueCobros } from "./_bloques/cobros";
+import { BloqueMargen } from "./_bloques/margen";
+import { BloqueOfertas } from "./_bloques/ofertas";
 
 export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[id]">) {
   const { id } = await props.params;
@@ -28,6 +31,9 @@ export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[
     include: {
       cliente: { select: { id: true, nombre: true } },
       presupuestos: { orderBy: { fechaEmision: "desc" } },
+      gastos: { orderBy: [{ fecha: "desc" }, { createdAt: "desc" }] },
+      cobros: { orderBy: { fechaVencimiento: "asc" } },
+      ofertas: { orderBy: { fechaSolicitud: "desc" }, include: { proveedor: { select: { nombre: true } } } },
       expedientes: {
         orderBy: { createdAt: "desc" },
         include: { documentos: { select: { recibido: true } } },
@@ -125,6 +131,12 @@ export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[
           </ul>
         )}
       </section>
+
+      <BloqueMargen obraId={obra.id} presupuestos={obra.presupuestos} gastos={obra.gastos} />
+
+      <BloqueCobros obraId={obra.id} presupuestos={obra.presupuestos} cobros={obra.cobros} />
+
+      <BloqueOfertas obraId={obra.id} ofertas={obra.ofertas} />
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">

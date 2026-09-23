@@ -10,6 +10,10 @@ const NAV_ITEMS: ItemNav[] = [
   { href: "/dashboard/presupuestos", label: "Presupuestos" },
   { href: "/dashboard/legalizaciones", label: "Legalizaciones" },
   { href: "/dashboard/caducidades", label: "Caducidades" },
+  { href: "/dashboard/proveedores", label: "Proveedores", seccion: "Compras" },
+  { href: "/dashboard/ofertas", label: "Ofertas" },
+  { href: "/dashboard/gastos", label: "Gastos" },
+  { href: "/dashboard/cobros", label: "Cobros y pagos", seccion: "Dinero" },
 ];
 
 export default async function DashboardLayout({

@@ -1,15 +1,6 @@
 import { z } from "zod";
-import { eurosACentimos } from "../domain/dinero";
 import { validarIva } from "../domain/iva";
-import { enteroEnRango, fechaObligatoria, textoOpcional } from "./comunes";
-
-const importeEnCentimos = z
-  .string()
-  .refine((texto) => {
-    const centimos = eurosACentimos(texto);
-    return centimos !== null && centimos > 0;
-  }, { error: "Importe no válido" })
-  .transform((texto) => eurosACentimos(texto)!);
+import { enteroEnRango, fechaObligatoria, importeCentimos, textoOpcional } from "./comunes";
 
 export const esquemaPresupuesto = z
   .object({
@@ -17,7 +8,7 @@ export const esquemaPresupuesto = z
     referencia: textoOpcional(50),
     fechaEmision: fechaObligatoria,
     validezDias: enteroEnRango(1, 365),
-    base: importeEnCentimos,
+    base: importeCentimos(),
     ivaPorcentaje: enteroEnRango(1, 100),
     justificanteIva10: z.preprocess((valor) => valor === "on" || valor === "true", z.boolean()),
     notas: textoOpcional(2000),

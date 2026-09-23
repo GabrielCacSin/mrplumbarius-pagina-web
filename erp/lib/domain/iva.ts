@@ -10,3 +10,11 @@ export function validarIva(ivaPorcentaje: number, justificanteIva10: boolean): s
   }
   return null;
 }
+
+export const IVA_GASTO_PERMITIDOS = [0, 4, 10, 21] as const;
+
+export function validarIvaGasto(ivaPorcentaje: number): string | null {
+  return (IVA_GASTO_PERMITIDOS as readonly number[]).includes(ivaPorcentaje)
+    ? null
+    : "El IVA debe ser 0 %, 4 %, 10 % o 21 %.";
+}
