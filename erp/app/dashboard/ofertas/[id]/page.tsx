@@ -124,18 +124,20 @@ export default async function OfertaFichaPage(props: PageProps<"/dashboard/ofert
                   </div>
                 </>
               )}
-              <div className="space-y-1">
-                <label htmlFor={`fecha-${hacia}`} className="text-sm font-medium text-slate-800">
-                  Fecha
-                </label>
-                <input
-                  id={`fecha-${hacia}`}
-                  name="fecha"
-                  type="date"
-                  defaultValue={fechaAInput(hoy)}
-                  className={`${INPUT} w-auto`}
-                />
-              </div>
+              {necesitaImporte && (
+                <div className="space-y-1">
+                  <label htmlFor={`fecha-${hacia}`} className="text-sm font-medium text-slate-800">
+                    Fecha de respuesta
+                  </label>
+                  <input
+                    id={`fecha-${hacia}`}
+                    name="fecha"
+                    type="date"
+                    defaultValue={fechaAInput(hoy)}
+                    className={`${INPUT} w-auto`}
+                  />
+                </div>
+              )}
               <button type="submit" className={hacia === "DESCARTADA" ? BOTON_SECUNDARIO : BOTON_PRIMARIO}>
                 {oferta.estado !== "SOLICITADA" && hacia === "RECIBIDA" ? "Volver a recibida" : textoTransicion(hacia)}
               </button>

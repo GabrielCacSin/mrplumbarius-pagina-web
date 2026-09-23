@@ -81,12 +81,6 @@ export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[
         ))}
       </dl>
 
-      <BloqueMargen obraId={obra.id} presupuestos={obra.presupuestos} gastos={obra.gastos} />
-
-      <BloqueCobros obraId={obra.id} presupuestos={obra.presupuestos} cobros={obra.cobros} />
-
-      <BloqueOfertas obraId={obra.id} ofertas={obra.ofertas} />
-
       <form action={cambiarEstadoObraAction.bind(null, obra.id)} className="flex flex-wrap items-end gap-2">
         <div className="space-y-1">
           <label htmlFor="estado" className="text-sm font-medium text-slate-800">
@@ -137,6 +131,12 @@ export default async function ObraFichaPage(props: PageProps<"/dashboard/obras/[
           </ul>
         )}
       </section>
+
+      <BloqueMargen obraId={obra.id} presupuestos={obra.presupuestos} gastos={obra.gastos} />
+
+      <BloqueCobros obraId={obra.id} presupuestos={obra.presupuestos} cobros={obra.cobros} />
+
+      <BloqueOfertas obraId={obra.id} ofertas={obra.ofertas} />
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
